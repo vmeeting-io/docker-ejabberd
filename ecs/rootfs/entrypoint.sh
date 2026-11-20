@@ -6,7 +6,8 @@ set -x
 
 function register_jitsi_users {
     echo "Wait for ejabberd to be ready..."
-    while ! nc -z 0.0.0.0 5222; do
+    # BusyBox nc: "localhost" may resolve to ::1 and fail if ejabberd is IPv4-only
+    while ! nc -z 127.0.0.1 5222; do
         sleep 1
     done
 
