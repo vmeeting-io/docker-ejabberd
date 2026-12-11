@@ -43,6 +43,7 @@ append_host_config:
         jwt_secret: "{{ .Env.JWT_SECRET }}"
       mod_muc_meeting_id: {}
       mod_participant_log: {}
+      mod_stale_occupant: {}
       mod_speakerstats: {}
       mod_site_license:
         vmeeting_api_token: {{ .Env.VMEETING_API_TOKEN }}
