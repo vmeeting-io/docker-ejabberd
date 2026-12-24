@@ -20,6 +20,9 @@ COPY rel/*exs rel/
 RUN mix deps.get \
     && (cd deps/eimp; ./configure)
 
+# Optional Erlang flags for the build, e.g. "+JMsingle true" so the JIT survives amd64 emulation on Apple Silicon.
+ARG ERL_FLAGS
+
 # Compile
 RUN MIX_ENV=prod mix release
 
