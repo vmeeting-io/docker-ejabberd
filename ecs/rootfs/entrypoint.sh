@@ -5,6 +5,9 @@
 set -x
 
 function register_jitsi_users {
+    # Keep the passwords below out of the container log.
+    set +x
+
     echo "Wait for ejabberd to be ready..."
     # BusyBox nc: "localhost" may resolve to ::1 and fail if ejabberd is IPv4-only
     while ! nc -z 127.0.0.1 5222; do
