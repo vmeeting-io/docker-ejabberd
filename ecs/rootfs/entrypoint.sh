@@ -28,6 +28,19 @@ function register_jitsi_users {
     ./ejabberdctl register recorder recorder.$XMPP_DOMAIN $JIBRI_RECORDER_PASSWORD
     ./ejabberdctl unregister jigasi auth.$XMPP_DOMAIN
     ./ejabberdctl register jigasi auth.$XMPP_DOMAIN $JIGASI_XMPP_PASSWORD
+
+    if [ -n "$AI_AGENT_XMPP_PASSWORD" ]; then
+        # The AI assistant, and its listener hidden on the recorder domain.
+        ./ejabberdctl unregister agent ai.$XMPP_DOMAIN
+        ./ejabberdctl register agent ai.$XMPP_DOMAIN "$AI_AGENT_XMPP_PASSWORD"
+        ./ejabberdctl unregister ailistener recorder.$XMPP_DOMAIN
+        ./ejabberdctl register ailistener recorder.$XMPP_DOMAIN "$AI_AGENT_XMPP_PASSWORD"
+    fi
+
+    if [ -n "$JIGASI_TRANSCRIBER_PASSWORD" ]; then
+        ./ejabberdctl unregister transcriber recorder.$XMPP_DOMAIN
+        ./ejabberdctl register transcriber recorder.$XMPP_DOMAIN "$JIGASI_TRANSCRIBER_PASSWORD"
+    fi
 }
 
 

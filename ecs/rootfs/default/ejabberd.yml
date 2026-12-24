@@ -7,6 +7,7 @@ hosts:
   - "recorder.{{ .Env.XMPP_DOMAIN }}"
   - "jigasi.{{ .Env.XMPP_DOMAIN }}"
   - "speakerstats.{{ .Env.XMPP_DOMAIN }}"
+  - "ai.{{ .Env.XMPP_DOMAIN }}"
 
 loglevel: 4
 
@@ -34,6 +35,10 @@ host_config:
     auth_method: anonymous
     allow_multiple_connections: true
     anonymous_protocol: both
+  # AI meeting assistant (ai-agent service). Internal accounts only.
+  ai.{{ .Env.XMPP_DOMAIN }}:
+    auth_method: [internal]
+    auth_password_format: scram
 
 append_host_config:
   {{ .Env.XMPP_DOMAIN }}:
@@ -50,7 +55,8 @@ append_host_config:
         xmpp_domain: {{ .Env.XMPP_DOMAIN }}
       mod_conference_duration: {}
       mod_muc_lobby_rooms:
-        whitelist_domains: ["recorder.{{ .Env.XMPP_DOMAIN }}", "internal-muc.{{ .Env.XMPP_DOMAIN }}"]
+        # auth: jigasi@auth joins the jigasi brewery, which has the lobby on.
+        whitelist_domains: ["recorder.{{ .Env.XMPP_DOMAIN }}", "internal-muc.{{ .Env.XMPP_DOMAIN }}", "ai.{{ .Env.XMPP_DOMAIN }}", "auth.{{ .Env.XMPP_DOMAIN }}"]
       mod_jibri_pass: {}
 {{ if $ENABLE_BREAKOUT_ROOMS }}
       mod_muc_breakout_rooms: {}
